@@ -1,0 +1,47 @@
+*Considere el requisito de añadir una nueva figura, como Triangle. Analice el impacto de este
+cambio en el sistema actual, específicamente en la clase AreaCalculator. Evalúe la
+escalabilidad y el riesgo de regresión de este diseño.
+
+En conclusión, el diseño actual de la clase `AreaCalculator`
+no es escalable ni extensible, ya que requiere modificaciones
+cada vez que se añade una nueva figura, lo que va en contra del
+Principio Abierto/Cerrado. Esto aumenta el riesgo de regresión
+en el sistema, ya que cualquier cambio en la lógica de cálculo puede
+afectar funcionalidades existentes.
+
+El diseño original presenta un acoplamiento alto, ya que la clase 
+AreaCalculator depende directamente de las implementaciones concretas
+de cada figura (como Rectangle, Circle, etc.), lo que genera un vínculo 
+fuerte y rígido entre las clases. Esta falta de flexibilidad hace que
+cualquier cambio en las clases de figuras requiera modificaciones en
+AreaCalculator. La cohesión es baja, ya que AreaCalculator está encargado
+de calcular áreas, pero también gestiona diferentes tipos de figuras, 
+lo que viola el principio de responsabilidad única.
+
+Con el diseño refactorizado, se mejora el acoplamiento al hacer que 
+AreaCalculator dependa de la abstracción Shape en lugar de las 
+implementaciones concretas, lo que permite agregar nuevas figuras
+sin modificar la clase. La cohesión aumenta, ya que cada 
+clase (como Rectangle, Circle y Triangle) es responsable únicamente 
+de su propio cálculo de área, lo que cumple mejor con el principio de SRP.
+
+El diseño refactorizado utiliza el polimorfismo al definir una interfaz 
+común Shape, que es implementada por las diferentes clases de figuras 
+(como Rectangle, Circle y Triangle). Esto permite que AreaCalculator pueda
+tratar a todas las figuras de la misma manera, sin necesidad de conocer sus
+detalles específicos. Así, el cálculo del área se delega a cada figura, y 
+si se agrega una nueva figura, como un Triangle, no es necesario modificar
+AreaCalculator. Esta estructura permite que el sistema esté abierto para
+la extensión (se pueden agregar nuevas figuras) y cerrado para la 
+modificación (no se modifica el código existente para agregar nuevas
+figuras), cumpliendo con el Principio Abierto/Cerrado.
+
+En el diseño refactorizado, AreaCalculator depende de la abstracción Shape,
+no de clases concretas como Rectangle, Circle o Triangle. Esto ejemplifica 
+el Principio de Inversión de Dependencias, ya que el módulo de alto
+nivel (AreaCalculator) no depende de los módulos de bajo nivel 
+(las clases específicas de figuras), sino que ambos dependen de una
+abstracción (la interfaz Shape). Esto reduce el acoplamiento y mejora 
+la flexibilidad, ya que las clases de figuras pueden ser modificadas
+o extendidas sin afectar a los módulos de alto nivel.
+
